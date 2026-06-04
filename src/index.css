@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --color-gold: #b88855;
+  --color-gold-dark: #90683f;
+  --color-gold-light: #d4a874;
+  --color-terracotta: #b5562d;
+  --color-terracotta-dark: #8a3e1d;
+  --color-terracotta-muted: #9c4a27;
+  --color-spice: #c28440;
+  --color-curry: #a66925;
+  --color-ink: #262019;
+  --color-ink-soft: #3d342b;
+  --color-charcoal: #14110f;
+  --color-cream: #f7f1e6;
+  --color-cream-dark: #eee4d1;
+  --color-cream-warm: #f2ead9;
+  --color-paper: #fbf7ef;
+  --color-line: #e6dcc5;
+  --color-line-dark: #2d251e;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+::selection { background: #b5562d; color: #f7f1e6; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #faf5ec;
+  color: #2c2621;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+}
+
+/* Fade-in on scroll */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drawer animations */
+.drawer-overlay {
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.drawer-overlay.is-open {
+  opacity: 1;
+}
+
+.drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+/* Scrollbar styling for menu drawer */
+.menu-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.menu-scroll::-webkit-scrollbar-track {
+  background: #f3ebdd;
+}
+.menu-scroll::-webkit-scrollbar-thumb {
+  background: #c9a16a;
+  border-radius: 3px;
+}
+
+/* Subtle image hover */
+.img-hover {
+  transition: transform 0.7s ease-out;
+}
+.img-hover:hover {
+  transform: scale(1.03);
+}
+
+/* Text shadow for hero */
+.hero-shadow {
+  text-shadow: 0 2px 20px rgba(0,0,0,0.45);
+}
+
+/* Gold divider */
+.gold-divider {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: #c9a16a;
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+/* Terracotta divider */
+.terracotta-divider {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: #c46a3d;
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+/* Button pill */
+.btn-pill {
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.btn-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* No scroll when drawer open */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Small shake */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.floaty { animation: floaty 4s ease-in-out infinite; }
+
+/* Marquee thin line */
+.thai-pattern {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #c9a16a22,
+    #c9a16a22 4px,
+    transparent 4px,
+    transparent 12px
+  );
+}
